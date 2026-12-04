@@ -232,3 +232,131 @@ end, {
 
 -- Open url under cursor
 vim.keymap.set("n", "gx", "<esc>:URLOpenUnderCursor<cr>")
+
+--------------------------------------------------------------------------------
+-- === Incremental Save (:Wis) ===
+--
+-- Example:
+--
+--   notes
+--   notes_001
+--   notes_002
+--
+-- or
+--
+--   script.py
+--   script_001.py
+--   script_002.py
+--
+-- Running :Wis:
+--   1. Saves current buffer
+--   2. Creates next numbered version
+--   3. Opens the new version
+--
+--------------------------------------------------------------------------------
+
+local function incremental_save()
+	--------------------------------------------------------------------------
+	-- Remember the very first filename.
+	--
+	-- If we're currently editing:
+	--   project_005.py
+	--
+	-- we still want the next save to become:
+	--   project_006.py
+	--
+	-- not:
+	--   project_005_001.py
+	--------------------------------------------------------------------------
+	local original = vim.b.wis_original
+
+	if not original then
+		original = vim.fn.expand("%:p")
+		vim.b.wis_original = original
+	end
+
+	--------------------------------------------------------------------------
+	-- Extract pieces of the path
+	--------------------------------------------------------------------------
+	local dir = vim.fn.fnamemodify(original, ":h")
+
+	--------------------------------------------------------------------------
+	-- Filename without directory
+	--------------------------------------------------------------------------
+	local filename = vim.fn.fnamemodify(original, ":t")
+
+	--------------------------------------------------------------------------
+	-- Split filename into:
+	--
+	--   foo.txt   -> foo + txt
+	--   foo       -> foo + ""
+	--------------------------------------------------------------------------
+	local stem, ext = filename:match("^(.*)%.([^%.]+)$")
+
+	if not stem then
+		stem = filename
+		ext = ""
+	end
+
+	--------------------------------------------------------------------------
+	-- Remove existing incremental suffix from original filename.
+	--
+	-- Examples:
+	--
+	--   project_001 -> project
+	--   project_123 -> project
+	--   project     -> project
+	--------------------------------------------------------------------------
+	stem = stem:gsub("_(%d+)$", "")
+
+	--------------------------------------------------------------------------
+	-- Find next available version number.
+	--------------------------------------------------------------------------
+	local version = 1
+	local newfile
+
+	repeat
+		if ext == "" then
+			newfile = string.format("%s/%s_%03d", dir, stem, version)
+		else
+			newfile = string.format("%s/%s_%03d.%s", dir, stem, version, ext)
+		end
+
+		version = version + 1
+	until vim.fn.filereadable(newfile) == 0
+
+	--------------------------------------------------------------------------
+	-- Save current file first.
+	--------------------------------------------------------------------------
+	vim.cmd("write")
+
+	--------------------------------------------------------------------------
+	-- Save buffer under the new filename and switch to it.
+	--------------------------------------------------------------------------
+	vim.cmd("saveas " .. vim.fn.fnameescape(newfile))
+
+	--------------------------------------------------------------------------
+	-- Update tracked original so subsequent saves continue the sequence.
+	--------------------------------------------------------------------------
+	vim.b.wis_original = original
+
+	print("Incremental save → " .. newfile)
+end
+
+--------------------------------------------------------------------------------
+-- Create :Wis command
+--------------------------------------------------------------------------------
+
+vim.api.nvim_create_user_command("Wis", incremental_save, {
+	desc = "Incremental Save",
+})
+
+--------------------------------------------------------------------------------
+-- Keymap
+--
+-- <leader>w
+--------------------------------------------------------------------------------
+
+vim.keymap.set("n", "<leader>w", incremental_save, {
+	desc = "Incremental Save",
+})
