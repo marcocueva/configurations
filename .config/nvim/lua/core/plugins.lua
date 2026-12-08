@@ -170,7 +170,11 @@ require("lazy").setup({
 	"rafamadriz/friendly-snippets",
 	{
 		"github/copilot.vim",
-		enabled = false,
+		enabled = true,
+		init = function()
+			vim.g.copilot_no_tab_map = true
+			vim.g.copilot_enabled = false
+		end,
 	},
 	{
 		"CopilotC-Nvim/CopilotChat.nvim",

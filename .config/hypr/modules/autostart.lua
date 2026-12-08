@@ -53,7 +53,6 @@ function M.setup(config)
 		hl.exec_cmd("[workspace 2 silent] " .. browser)
 		hl.exec_cmd("[workspace 3 silent] kitty --class=com.tiled.yazi -e yazi")
 		--  hl.exec_cmd("[workspace 4 silent] thunderbird")
-		hl.exec_cmd("[workspace 4 silent] sleep 30s && thunderbird")
 
 		-- Special Workspaces
 		hl.exec_cmd(
@@ -62,7 +61,7 @@ function M.setup(config)
 				.. [[ --class floating_mutt -e sh -c 'until gpg-connect-agent "keyinfo --list" /bye 2>/dev/null | grep -q "D7D6C5D0B510555B47704FEAE09EBE83A13D97E2 D - - 1"; do sleep 1; done; exec neomutt']]
 		)
 
-		--	hl.exec_cmd("[workspace special:mail silent] " .. terminal .. " --class floating_mutt -e neomutt")
+		hl.exec_cmd("[workspace special:calendar silent] " .. terminal .. " --class floating_mutt -e calcurse")
 
 		hl.exec_cmd(
 			"[workspace special:music silent] "

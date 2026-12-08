@@ -106,6 +106,7 @@ function M.setup(config)
 	hl.bind(mainMod .. " + minus", hl.dsp.workspace.toggle_special())
 	hl.bind(mainMod .. " + M", hl.dsp.workspace.toggle_special("mail"))
 	hl.bind(mainMod .. " + N", hl.dsp.workspace.toggle_special("music"))
+	hl.bind(mainMod .. " + + SHIFT + C", hl.dsp.workspace.toggle_special("calendar"))
 
 	-- Scroll through existing workspaces with mainMod + scroll
 	hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))

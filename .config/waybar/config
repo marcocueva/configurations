@@ -113,6 +113,8 @@
     "clock": {
         "format": "{:%Y-%m-%d  %H:%M}",
         "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>"
+        "on-click": "hyprctl dispatch 'hl.dsp.focus({ workspace = \"special:calendar\" })'",
+        "on-click-right": "hyprctl dispatch 'hl.dsp.workspace.toggle_special({ workspace = \"special:calendar\" })'",
     },
 
     "custom/weather": {

@@ -2,3 +2,4 @@ scripts/weather
 .ssh/config
 .gnupg-agent.conf
 .abook/addressbook
+.local/bin/sync-ics-calcurse.sh

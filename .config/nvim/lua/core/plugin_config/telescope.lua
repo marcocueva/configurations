@@ -1,21 +1,52 @@
-require('telescope').setup({
-  defaults = {
-    file_ignore_patterns = {
-      "node%_modules/.*",
-      "^.git/",
-      "target/.*",
-      "build/.*",
-    },
-    preview = {
-      treesitter = false, -- Disables the broken ft_to_lang call in previewers
-    },
-  },
+require("telescope").setup({
+	defaults = {
+		file_ignore_patterns = {
+			"node%_modules/.*",
+			"^.git/",
+			"%.venv/.*",
+			"target/.*",
+			"__pycache__",
+			"build/.*",
+		},
+		preview = {
+			treesitter = false,
+		},
+	},
 })
 
-local builtin = require('telescope.builtin')
+local builtin = require("telescope.builtin")
 
-vim.keymap.set('n', '<c-p>', builtin.find_files, { desc = 'Telescope find files' })
-vim.keymap.set('n', '<Space><Space>', builtin.oldfiles, { desc = 'Telescope old files' })
-vim.keymap.set('n', '<Space>fg', builtin.live_grep, { desc = 'Telescope live grep' })
-vim.keymap.set('n', '<Space>fh', builtin.help_tags, { desc = 'Telescope help tags' })
-vim.keymap.set('n', '<leader>ff', builtin.find_files, { desc = 'Telescope find files' })
+local function root()
+	return require("core.root").get()
+end
+
+-- Project-aware file search
+vim.keymap.set("n", "<C-p>", function()
+	builtin.find_files({
+		cwd = root(),
+	})
+end, { desc = "Find files (project root)" })
+
+vim.keymap.set("n", "<leader>ff", function()
+	builtin.find_files({
+		cwd = root(),
+	})
+end, { desc = "Find files (project root)" })
+
+vim.keymap.set("n", "<leader>ffg", builtin.find_files, { desc = "Telescope find files GLOBALLY" })
+-- Project-aware grep
+vim.keymap.set("n", "<Space>fg", function()
+	builtin.live_grep({
+		cwd = root(),
+	})
+end, { desc = "Live grep (project root)" })
+
+-- Keep these unchanged
+vim.keymap.set("n", "<Space><Space>", builtin.oldfiles, { desc = "Telescope old files" })
+
+vim.keymap.set("n", "<Space>fh", builtin.help_tags, { desc = "Telescope help tags" })
+
+-- Debug command
+vim.api.nvim_create_user_command("Root", function()
+	print(root())
+end, {})
