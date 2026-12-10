@@ -93,3 +93,20 @@ vim.api.nvim_create_user_command("ProjectRoot", function()
 	vim.cmd("cd " .. require("config.root").get())
 	print("Root: " .. vim.loop.cwd())
 end, {})
+
+-- Close other buffers
+vim.cmd([[
+command! BufOnly call s:BufOnly()
+
+function! s:BufOnly() abort
+  let l:current = bufnr('%')
+  for l:buf in getbufinfo({'buflisted': 1})
+    if l:buf.bufnr !=# l:current
+      execute 'bdelete' l:buf.bufnr
+    endif
+  endfor
+  if exists('#BufOnlyJump')
+    silent! normal! `"
+  endif
+endfunction
+]])

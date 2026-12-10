@@ -52,7 +52,7 @@ function M.setup(config)
 		hl.exec_cmd('[workspace 1 silent] kitty --title "MainSession"')
 		hl.exec_cmd("[workspace 2 silent] " .. browser)
 		hl.exec_cmd("[workspace 3 silent] kitty --class=com.tiled.yazi -e yazi")
-		--  hl.exec_cmd("[workspace 4 silent] thunderbird")
+		hl.exec_cmd("[workspace 4 silent] sleep 180 && thunderbird")
 
 		-- Special Workspaces
 		hl.exec_cmd(

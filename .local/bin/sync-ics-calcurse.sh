@@ -88,3 +88,56 @@ if [ "$any_feed_updated" -eq 1 ] && [ "$new_combined_hash" != "$old_combined_has
   calcurse -i "$COMBINED_ICS"
   printf '%s\n' "$new_combined_hash" >"$COMBINED_HASH"
 fi
+
+SEEN_FILE="$FEED_DIR/imported_events.txt"
+NEW_ONLY_ICS="$FEED_DIR/new_only.ics"
+NEW_KEYS_FILE="$FEED_DIR/new_keys.tmp"
+
+touch "$SEEN_FILE"
+: >"$NEW_KEYS_FILE"
+
+awk -v seen_file="$SEEN_FILE" -v new_keys_file="$NEW_KEYS_FILE" '
+  BEGIN {
+    while ((getline line < seen_file) > 0) {
+      seen[line] = 1
+    }
+    close(seen_file)
+    in_ev = 0; buf = ""; uid = ""; dt = ""; sum = ""
+  }
+  !/^BEGIN:VEVENT/ && !in_ev && !/^END:VCALENDAR/ {
+    print $0 "\r"
+  }
+  /^BEGIN:VEVENT/ {
+    in_ev = 1; buf = ""; uid = ""; dt = ""; sum = ""
+  }
+  in_ev {
+    line = $0
+    sub(/\r$/, "", line)
+    buf = buf line "\r\n"
+    if (line ~ /^UID:/)     { uid = substr(line, 5) }
+    if (line ~ /^DTSTART/)  { dt = line; sub(/^[^:]*:/, "", dt) }
+    if (line ~ /^SUMMARY:/) { sum = substr(line, 9) }
+  }
+  /^END:VEVENT/ && in_ev {
+    in_ev = 0
+    key = (uid != "" ? uid : dt "|" sum)
+    if (key != "" && !(key in seen)) {
+      printf "%s", buf
+      seen[key] = 1
+      print key >> new_keys_file
+    }
+  }
+  /^END:VCALENDAR/ {
+    print "END:VCALENDAR\r"
+  }
+' "$COMBINED_ICS" >"$NEW_ONLY_ICS"
+
+if grep -q "^BEGIN:VEVENT" "$NEW_ONLY_ICS"; then
+  if calcurse -i "$NEW_ONLY_ICS"; then
+    cat "$NEW_KEYS_FILE" >>"$SEEN_FILE"
+  else
+    printf 'Warning: calcurse -i failed; keeping keys unrecorded for retry.\n' >&2
+  fi
+fi
+
+rm -f "$NEW_KEYS_FILE" "$NEW_ONLY_ICS"

@@ -17,7 +17,6 @@ function M.setup(config)
 	hl.bind(mainMod .. " + SHIFT + U", hl.dsp.exec_cmd("urxvt"))
 	hl.bind(mainMod .. " + ALT + F", hl.dsp.exec_cmd("foot"))
 	hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("thunderbird"))
-	-- hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("env GTK_IM_MODULE = simple ghostty"))
 	hl.bind(mainMod .. " + G", hl.dsp.exec_cmd("env GTK_IM_MODULE=simple ghostty"))
 	hl.bind(mainMod .. " + Y", hl.dsp.exec_cmd("kitty --class=com.tiled.yazi -e yazi"))
 	hl.bind(mainMod .. " + F2", hl.dsp.exec_cmd(browser))
@@ -34,6 +33,10 @@ function M.setup(config)
 				.. " --class music_dashboard --session ~/.config/kitty/ncmpcpp.session"
 		)
 	)
+	-- hl.bind(
+	-- 	mainMod .. "+ ALT + C",
+	-- 	hl.dsp.exec_cmd("[workspace special:calendar silent] " .. terminal .. " --class floating_calendar -e calcurse")
+	-- )
 	hl.bind(mainMod .. " + CTRL + H", hl.dsp.exec_cmd("alacritty --class htop -e htop"))
 	hl.bind(mainMod .. " + CTRL + V", hl.dsp.exec_cmd("alacritty --class vim -e vim"))
 	hl.bind(
@@ -106,7 +109,7 @@ function M.setup(config)
 	hl.bind(mainMod .. " + minus", hl.dsp.workspace.toggle_special())
 	hl.bind(mainMod .. " + M", hl.dsp.workspace.toggle_special("mail"))
 	hl.bind(mainMod .. " + N", hl.dsp.workspace.toggle_special("music"))
-	hl.bind(mainMod .. " + + SHIFT + C", hl.dsp.workspace.toggle_special("calendar"))
+	hl.bind(mainMod .. " + SHIFT + C", hl.dsp.workspace.toggle_special("calendar"))
 
 	-- Scroll through existing workspaces with mainMod + scroll
 	hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
