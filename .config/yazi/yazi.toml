@@ -8,6 +8,7 @@ scrolloff = 10
 [opener]
 edit = [{ run = 'nvim %s', block = true, for = "unix", desc = "Editor" }]
 open = [{ run = 'xdg-open %s', desc = "System Open" }]
+print = [{ run = 'lp -n 1 %s', desc = "Print" }]
 zathura = [{ run = 'zathura %s', orphan = true, desc = "Zathura" }]
 w3m = [{ run = 'kitty w3m -cols 120 %s', orphan = true, desc = "w3m Browser" }]
 gimp = [{ run = 'gimp %s', block = false, desc = "Edit in Gimp" }]
@@ -48,11 +49,13 @@ prepend_rules = [
   { url = "*.{jpg,jpeg,png,webp,psd,jxl,avif}", use = [
     "open",
     "gimp",
+    "print",
     "reveal",
   ] },
   { mime = "image/*", use = [
     "open",
     "gimp",
+    "print",
     "reveal",
   ] },
 
@@ -77,6 +80,7 @@ prepend_rules = [
   ] },
   { mime = "text/*", use = [
     "edit",
+    "print",
     "reveal",
   ] },
   { mime = "application/{json,ndjson,javascript}", use = [
@@ -88,10 +92,12 @@ prepend_rules = [
   { mime = "application/pdf", use = [
     "zathura",
     "open",
+    "print",
     "reveal",
   ] },
   { url = "*.{docx,doc,xlsx,xls,odt,pdf}", use = [
     "open",
+    "print",
     "reveal",
   ] },
 
