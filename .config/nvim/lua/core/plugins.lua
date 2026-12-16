@@ -2,8 +2,63 @@ require("lazy").setup({
 	{ "catppuccin/nvim", name = "catppuccin", priority = 1000 },
 	"tpope/vim-commentary",
 	"mattn/emmet-vim",
-	"nvim-tree/nvim-tree.lua",
-	"nvim-tree/nvim-web-devicons",
+	{
+		"nvim-neo-tree/neo-tree.nvim",
+		branch = "v3.x",
+		dependencies = {
+			"nvim-lua/plenary.nvim",
+			"MunifTanjim/nui.nvim",
+			"nvim-tree/nvim-web-devicons", -- optional, but recommended
+		}, -- <-- dependencies closes HERE
+		config = function() -- <-- config is a sibling of dependencies, not inside it
+			require("neo-tree").setup({
+				filesystem = {
+					filtered_items = {
+						visible = false, -- show hidden files in the tree
+						hide_dotfiles = tru, -- don't hide dotfiles
+						hide_gitignored = false, -- optionally don't hide gitignored either
+					},
+				},
+				window = {
+					position = "left",
+					width = 30,
+					mappings = {
+						["<CR>"] = "open",
+						["<C-t>"] = "open_tabnew",
+						["v"] = "open_vsplit",
+						["s"] = "open_split",
+						["a"] = "add",
+						["A"] = "add_directory",
+						["d"] = "delete",
+						["r"] = "rename",
+						["c"] = "copy",
+						["m"] = "move",
+						["y"] = "copy_to_clipboard",
+						["x"] = "cut_to_clipboard",
+						["p"] = "paste_from_clipboard",
+						["<C-h>"] = "dir_up",
+						--["H"] = "set_root",
+						["h"] = "toggle_node",
+						["R"] = "refresh",
+						["?"] = "show_help",
+						["g"] = "toggle_git_status",
+						["b"] = "toggle_buffers",
+						["q"] = "close_window",
+					},
+				},
+			})
+		end,
+		lazy = false,
+	},
+	{
+		"Crysthamus/nvim-file-operations",
+		dependencies = {
+			"nvim-neo-tree/neo-tree.nvim",
+		},
+		config = function()
+			require("nvim-file-operations").setup()
+		end,
+	},
 	"ellisonleao/gruvbox.nvim",
 	"dracula/vim",
 	"nvim-lualine/lualine.nvim",
@@ -15,6 +70,7 @@ require("lazy").setup({
 	"tpope/vim-fugitive",
 	"tpope/vim-surround",
 	"stevearc/oil.nvim",
+
 	-- 1. Rainbow Delimiters
 	{
 		"HiPhish/rainbow-delimiters.nvim",

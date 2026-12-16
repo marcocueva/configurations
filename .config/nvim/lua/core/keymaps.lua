@@ -82,6 +82,10 @@ vim.keymap.set({ "n", "v" }, "<leader>mp", function()
 	})
 end, { desc = "Format file or range (conform)" })
 
+-- Neotree bindnings
+vim.keymap.set("n", "<A-n>", ":Neotree toggle<CR>", { desc = "Toggle file tree" })
+vim.keymap.set("n", "<A-f>", ":Neotree reveal<CR>", { desc = "Reveal current file in tree" })
+
 -- -- Map <leader>ca to trigger LSP code actions
 vim.keymap.set("n", "<leader>ca", vim.lsp.buf.code_action, { desc = "LSP Code Action" })
 
@@ -233,6 +237,27 @@ end, {
 vim.keymap.set("n", "<leader>cop", "<cmd>Copilot toggle<CR>", {
 	desc = "Toggle Copilot suggestions",
 })
+
+--------------------------------------------------------------------------
+-- Toggle Colorizer on and OFF
+vim.keymap.set("n", "<LocalLeader>col", "<cmd>ColorizerAttachToBuffer<cr>")
+vim.keymap.set("n", "<LocalLeader>cot", "<cmd>ColorizerToggle<cr>")
+-- Toggle Colorizer between foreground and background mode
+local colorizer_mode = "background"
+
+vim.keymap.set("n", "<LocalLeader>com", function()
+	colorizer_mode = colorizer_mode == "background" and "foreground" or "background"
+	local bufnr = vim.api.nvim_get_current_buf()
+	require("colorizer").detach_from_buffer(bufnr)
+	require("colorizer").attach_to_buffer(bufnr, { mode = colorizer_mode })
+	vim.notify("Colorizer: " .. colorizer_mode)
+end, { desc = "Colorizer: toggle fg/bg mode" })
+
+--------------------------------------------------------------------------
+-- Toggle Colorizer on and OFF
+vim.keymap.set("n", "<LocalLeader>col", "<cmd>ColorizerAttachToBuffer<cr>")
+vim.keymap.set("n", "<LocalLeader>cot", "<cmd>ColorizerToggle<cr>")
+
 -- Open url under cursor
 vim.keymap.set("n", "gx", "<esc>:URLOpenUnderCursor<cr>")
 
