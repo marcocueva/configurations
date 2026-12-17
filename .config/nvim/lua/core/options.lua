@@ -55,6 +55,10 @@ vim.opt.splitright = true -- Put new windows right of current
 vim.opt.timeoutlen = 500 -- speed must be under 500ms in order for keys to work, increase if you are not able to.
 vim.opt.undofile = true
 vim.opt.undolevels = 10000
+
+-- VimHistory width
+vim.g.undo_tree_wdth = 50
+
 vim.opt.updatetime = 200 -- Save swap file and trigger CursorHold
 vim.opt.wildmode = "longest:full,full" -- Command-line completion mode
 vim.opt.winminwidth = 5 -- Minimum window width

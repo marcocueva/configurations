@@ -364,3 +364,6 @@ vim.keymap.set("n", "<leader>pr", function()
 end, {
 	desc = "Project Root",
 })
+
+-- UndoTree
+vim.keymap.set("n", "<leader>ut", vim.cmd.UndotreeToggle)

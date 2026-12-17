@@ -1,7 +1,7 @@
 require("lazy").setup({
-	{ "catppuccin/nvim", name = "catppuccin", priority = 1000 },
-	"tpope/vim-commentary",
-	"mattn/emmet-vim",
+
+	-- File managers
+	"stevearc/oil.nvim",
 	{
 		"nvim-neo-tree/neo-tree.nvim",
 		branch = "v3.x",
@@ -59,17 +59,35 @@ require("lazy").setup({
 			require("nvim-file-operations").setup()
 		end,
 	},
-	"ellisonleao/gruvbox.nvim",
-	"dracula/vim",
-	"nvim-lualine/lualine.nvim",
+	"mbbill/undotree",
+	"chrisbra/histwin.vim",
 	"nvim-treesitter/nvim-treesitter",
 	"vim-test/vim-test",
-	"lewis6991/gitsigns.nvim",
 	"preservim/vimux",
 	"christoomey/vim-tmux-navigator",
 	"tpope/vim-fugitive",
 	"tpope/vim-surround",
-	"stevearc/oil.nvim",
+	"tpope/vim-commentary",
+
+	"lewis6991/gitsigns.nvim",
+	{ "catppuccin/nvim", name = "catppuccin", priority = 1000 },
+	"ellisonleao/gruvbox.nvim",
+	"dracula/vim",
+	"nvim-lualine/lualine.nvim",
+
+	-- Interface
+	{
+		"goolord/alpha-nvim",
+		-- dependencies = { 'echasnovski/mini.icons' },
+		dependencies = { "nvim-tree/nvim-web-devicons" },
+		config = function()
+			local startify = require("alpha.themes.startify")
+			-- available: devicons, mini, default is mini
+			-- if provider not loaded and enabled is true, it will try to use another provider
+			startify.file_icons.provider = "devicons"
+			require("alpha").setup(startify.config)
+		end,
+	},
 
 	-- 1. Rainbow Delimiters
 	{
@@ -97,6 +115,19 @@ require("lazy").setup({
 				},
 			}
 		end,
+	},
+
+	{
+		"catgoose/nvim-colorizer.lua",
+		event = "BufReadPre",
+		opts = { -- set to setup table
+		},
+	},
+
+	{
+		"windwp/nvim-autopairs",
+		event = "InsertEnter",
+		config = true,
 	},
 
 	-- 2. Indent Blankline
@@ -151,30 +182,12 @@ require("lazy").setup({
 	},
 
 	{
-		"catgoose/nvim-colorizer.lua",
-		event = "BufReadPre",
-		opts = { -- set to setup table
-		},
+		"andrewferrier/wrapping.nvim",
+		config = function()
+			require("wrapping").setup()
+		end,
 	},
-	{
-		"windwp/nvim-autopairs",
-		event = "InsertEnter",
-		config = true,
-	},
-	{
-		"folke/which-key.nvim",
-		event = "VeryLazy",
-		opts = {},
-		keys = {
-			{
-				"<leader>?",
-				function()
-					require("which-key").show({ global = false })
-				end,
-				desc = "Buffer Local Keymaps (which-key)",
-			},
-		},
-	},
+
 	"windwp/nvim-ts-autotag",
 	{
 		"echasnovski/mini.indentscope",
@@ -202,17 +215,28 @@ require("lazy").setup({
 			})
 		end,
 	},
+
 	{
-		"andrewferrier/wrapping.nvim",
-		config = function()
-			require("wrapping").setup()
-		end,
+		"folke/which-key.nvim",
+		event = "VeryLazy",
+		opts = {},
+		keys = {
+			{
+				"<leader>?",
+				function()
+					require("which-key").show({ global = false })
+				end,
+				desc = "Buffer Local Keymaps (which-key)",
+			},
+		},
 	},
+
 	-- multiline editing:
 	{
 		"mg979/vim-visual-multi",
 		branch = "master",
 	},
+
 	-- completion
 	"hrsh7th/nvim-cmp",
 	"hrsh7th/cmp-calc",
@@ -232,6 +256,8 @@ require("lazy").setup({
 			vim.g.copilot_enabled = false
 		end,
 	},
+
+	-- AI agents
 	{
 		"CopilotC-Nvim/CopilotChat.nvim",
 		branch = "main",
@@ -346,11 +372,13 @@ require("lazy").setup({
 	"neovim/nvim-lspconfig",
 	"nvim-lua/plenary.nvim",
 
+	-- Code Edit plugins
 	{
 		"prettier/vim-prettier",
 		run = "yarn install --frozen-lockfile --production",
 		branch = "release/0.x",
 	},
+	"mattn/emmet-vim",
 	"phpactor/phpactor",
 	"HiPhish/awk-ward.nvim",
 	"MenkeTechnologies/vim-awk",
@@ -379,19 +407,6 @@ require("lazy").setup({
 			url_open.setup({})
 		end,
 	},
-	{
-		"goolord/alpha-nvim",
-		-- dependencies = { 'echasnovski/mini.icons' },
-		dependencies = { "nvim-tree/nvim-web-devicons" },
-		config = function()
-			local startify = require("alpha.themes.startify")
-			-- available: devicons, mini, default is mini
-			-- if provider not loaded and enabled is true, it will try to use another provider
-			startify.file_icons.provider = "devicons"
-			require("alpha").setup(startify.config)
-		end,
-	},
-	-- conform -- Autoformat
 	-- conform -- Autoformat
 	{
 		"stevearc/conform.nvim",
